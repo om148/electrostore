@@ -1,0 +1,533 @@
+<div class="profile-layout" *ngIf="user">
+  <!-- Simplified Sidebar -->
+  <aside class="sidebar">
+    <div class="user-sidebar-header">
+      <div class="avatar">
+        <img
+          src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/profile-pic-male_4811a1.svg"
+          alt="Profile"
+        />
+      </div>
+      <div class="user-info">
+        <span class="greeting">Hello,</span>
+        <h1 class="user-name">{{ user.name }}</h1>
+      </div>
+    </div>
+
+    <div class="sidebar-nav-card">
+      <nav class="sidebar-nav">
+        <a class="nav-item" [class.active]="activeTab === 'info'" (click)="activeTab = 'info'">
+          <mat-icon class="nav-icon_blue">person</mat-icon>
+          <span class="nav-text">Profile Information</span>
+        </a>
+
+        <div class="nav-delimiter"></div>
+
+        <a
+          class="nav-item"
+          [class.active]="activeTab === 'addresses'"
+          (click)="activeTab = 'addresses'"
+        >
+          <mat-icon class="nav-icon_blue">location_on</mat-icon>
+          <span class="nav-text">Manage Address</span>
+        </a>
+
+        <div class="nav-delimiter"></div>
+
+        <a class="nav-item" [class.active]="activeTab === 'orders'" (click)="activeTab = 'orders'">
+          <mat-icon class="nav-icon_blue">inventory_2</mat-icon>
+          <span class="nav-text">My Orders</span>
+        </a>
+
+        <div class="nav-delimiter"></div>
+
+        <a class="nav-item" routerLink="/cart">
+          <mat-icon class="nav-icon_blue">shopping_cart</mat-icon>
+          <span class="nav-text">My Cart</span>
+        </a>
+
+        <div class="nav-delimiter"></div>
+
+        <a
+          class="nav-item"
+          [class.active]="activeTab === 'wishlist'"
+          (click)="activeTab = 'wishlist'"
+        >
+          <mat-icon class="nav-icon_blue">favorite</mat-icon>
+          <span class="nav-text">My Wishlist</span>
+        </a>
+
+        <div class="nav-delimiter"></div>
+
+        <a class="nav-item nav-logout" (click)="logout()">
+          <mat-icon class="nav-icon_blue" style="color: #ff3b30">power_settings_new</mat-icon>
+          <span class="nav-text" style="color: #ff3b30">Logout</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <!-- INFO TAB (Personal Info) -->
+    <div class="tab-content" *ngIf="activeTab === 'info'">
+      <section class="fk-card profile-section">
+        <div class="section-header">
+          <h3>Personal Information</h3>
+          <button class="btn-text-blue" (click)="toggleEditProfile()">
+            {{ isEditingProfile ? 'Cancel' : 'Edit' }}
+          </button>
+        </div>
+
+        <div class="section-body" *ngIf="isEditingProfile">
+          <div class="fk-form-row">
+            <div class="fk-form-group">
+              <input [(ngModel)]="profileData.name" type="text" class="fk-input" placeholder=" " />
+              <label class="fk-label">Full Name</label>
+            </div>
+            <div class="fk-form-group">
+              <input [(ngModel)]="profileData.phone" type="tel" class="fk-input" placeholder=" " />
+              <label class="fk-label">Phone Number</label>
+            </div>
+          </div>
+          <button class="fk-btn-primary mt-3" (click)="saveProfile()" [disabled]="savingProfile">
+            {{ savingProfile ? 'SAVING...' : 'SAVE' }}
+          </button>
+        </div>
+
+        <div class="section-body" *ngIf="!isEditingProfile">
+          <div class="fk-info-row">
+            <div class="fk-info-group">
+              <span class="info-label">Full Name</span>
+              <span class="info-value">{{ user.name }}</span>
+            </div>
+            <div class="fk-info-group">
+              <span class="info-label">Phone Number</span>
+              <span class="info-value">{{ user.phone || '- Not Added -' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header mt-4">
+          <h3>Email Address</h3>
+          <button class="btn-text-blue">Edit</button>
+        </div>
+        <div class="section-body">
+          <div class="fk-info-row">
+            <div class="fk-info-group">
+              <span class="info-value">{{ user.email }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Change password simple form -->
+      <section class="fk-card profile-section mt-4">
+        <div class="section-header" style="cursor: pointer" (click)="toggleChangePassword()">
+          <h3>Update Password</h3>
+          <span class="material-symbols-outlined text-blue">{{
+            isChangingPassword ? 'keyboard_arrow_up' : 'keyboard_arrow_down'
+          }}</span>
+        </div>
+        <div class="section-body" *ngIf="isChangingPassword">
+          <div class="fk-form-group mb-3">
+            <input
+              type="password"
+              [(ngModel)]="passwordData.oldPassword"
+              class="fk-input"
+              placeholder=" "
+            />
+            <label class="fk-label">Current Password</label>
+          </div>
+          <div class="fk-form-row">
+            <div class="fk-form-group">
+              <input
+                type="password"
+                [(ngModel)]="passwordData.newPassword"
+                class="fk-input"
+                placeholder=" "
+              />
+              <label class="fk-label">New Password</label>
+            </div>
+            <div class="fk-form-group">
+              <input
+                type="password"
+                [(ngModel)]="passwordData.confirmPassword"
+                class="fk-input"
+                placeholder=" "
+              />
+              <label class="fk-label">Confirm Password</label>
+            </div>
+          </div>
+          <button
+            class="fk-btn-primary mt-3"
+            (click)="changePassword()"
+            [disabled]="savingPassword"
+          >
+            {{ savingPassword ? 'UPDATING...' : 'SAVE PASSWORD' }}
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ADDRESSES TAB -->
+    <div class="tab-content" *ngIf="activeTab === 'addresses'">
+      <section class="fk-card profile-section">
+        <div class="section-header">
+          <h3>Manage Addresses</h3>
+        </div>
+
+        <div class="address-add-container p-4" *ngIf="!isEditingProfile">
+          <button class="fk-btn-add-address" (click)="toggleEditProfile()">
+            <span class="material-symbols-outlined text-blue">add</span>
+            ADD A NEW ADDRESS
+          </button>
+        </div>
+
+        <div class="address-form-container p-4" *ngIf="isEditingProfile">
+          <h4 class="form-title text-blue mb-3">ADD A NEW ADDRESS</h4>
+          <div class="fk-form-row">
+            <div class="fk-form-group">
+              <input
+                [(ngModel)]="profileData.address.street"
+                type="text"
+                class="fk-input"
+                placeholder=" "
+              />
+              <label class="fk-label">Address (House No, Building, Street, Area)</label>
+            </div>
+          </div>
+          <div class="fk-form-row">
+            <div class="fk-form-group">
+              <input
+                [(ngModel)]="profileData.address.city"
+                type="text"
+                class="fk-input"
+                placeholder=" "
+              />
+              <label class="fk-label">City/District/Town</label>
+            </div>
+            <div class="fk-form-group">
+              <input
+                [(ngModel)]="profileData.address.state"
+                type="text"
+                class="fk-input"
+                placeholder=" "
+              />
+              <label class="fk-label">State</label>
+            </div>
+          </div>
+          <div class="fk-form-row">
+            <div class="fk-form-group">
+              <input
+                [(ngModel)]="profileData.address.pincode"
+                type="text"
+                class="fk-input"
+                placeholder=" "
+              />
+              <label class="fk-label">Pincode</label>
+            </div>
+            <div class="fk-form-group">
+              <input
+                [(ngModel)]="profileData.address.country"
+                type="text"
+                class="fk-input"
+                placeholder=" "
+              />
+              <label class="fk-label">Country</label>
+            </div>
+          </div>
+          <div class="mt-4 flex gap-3">
+            <button class="fk-btn-primary" (click)="saveProfile()" [disabled]="savingProfile">
+              {{ savingProfile ? 'SAVING...' : 'SAVE' }}
+            </button>
+            <button class="fk-btn-secondary" (click)="toggleEditProfile()">CANCEL</button>
+          </div>
+        </div>
+
+        <div class="saved-address-container mt-2" *ngIf="!isEditingProfile && user.address?.street">
+          <div class="fk-address-box">
+            <div class="address-actions">
+              <button
+                class="material-symbols-outlined text-gray"
+                style="border: none; background: none; cursor: pointer"
+                (click)="toggleEditProfile()"
+              >
+                more_vert
+              </button>
+            </div>
+            <span class="address-tag">HOME</span>
+            <p class="address-name-phone">
+              <span class="a-name">{{ user.name }}</span>
+              <span class="a-phone">{{ user.phone }}</span>
+            </p>
+            <p class="address-full">
+              {{ user.address?.street }}, {{ user.address?.city }}, {{ user.address?.state }} -
+              <span style="font-weight: 500">{{ user.address?.pincode }}</span>
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ORDERS TAB -->
+    <div class="tab-content" *ngIf="activeTab === 'orders'">
+      <div class="loading-spinner" *ngIf="loadingOrders">
+        <span class="material-symbols-outlined icon-spin">autorenew</span>
+      </div>
+
+      <div class="fk-card empty-state" *ngIf="!loadingOrders && orders.length === 0">
+        <img
+          src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/myorders-empty_3b4ce8.png"
+          style="width: 250px; margin: 0 auto; display: block"
+        />
+        <h3 class="mt-4">You have no orders</h3>
+        <button
+          routerLink="/products"
+          class="fk-btn-primary mt-3"
+          style="width: 200px; margin: 0 auto; padding: 12px"
+        >
+          START SHOPPING
+        </button>
+      </div>
+
+      <div class="orders-list" *ngIf="!loadingOrders && orders.length > 0">
+        <div class="fk-card fk-order-card" *ngFor="let o of orders">
+          <div class="fk-order-item" *ngFor="let i of o.orderItems">
+            <div class="fk-o-img">
+              <img [src]="i.image" alt="item" (error)="onImgError($event)" />
+            </div>
+            <div class="fk-o-details">
+              <a [routerLink]="['/products', i.product]" class="fk-o-name">{{ i.name }}</a>
+              <div class="fk-o-qty">Seller: ElectroStore</div>
+            </div>
+            <div class="fk-o-price">{{ i.price | currency: 'INR' : 'symbol' : '1.0-0' }}</div>
+            <div class="fk-o-status">
+              <!-- Visual Status Tracker -->
+              <div class="status-tracker" *ngIf="!isCancelled(o.status)">
+                <div class="tracker-line">
+                  <div class="tracker-line-progress" [style.width.%]="(getStatusStep(o.status) / 3) * 100"></div>
+                </div>
+                <div class="tracker-step" [class.active]="isStatus(o.status, 'Pending')" [class.completed]="getStatusStep(o.status) > 0">
+                  <div class="step-dot"></div>
+                  <span class="step-label">Pending</span>
+                </div>
+                <div class="tracker-step" [class.active]="isStatus(o.status, 'Processing')" [class.completed]="getStatusStep(o.status) > 1">
+                  <div class="step-dot"></div>
+                  <span class="step-label">Processing</span>
+                </div>
+                <div class="tracker-step" [class.active]="isStatus(o.status, 'Shipped')" [class.completed]="getStatusStep(o.status) > 2">
+                  <div class="step-dot"></div>
+                  <span class="step-label">Shipped</span>
+                </div>
+                <div class="tracker-step" [class.active]="isStatus(o.status, 'Delivered')">
+                  <div class="step-dot"></div>
+                  <span class="step-label">Delivered</span>
+                </div>
+              </div>
+
+              <!-- Cancelled State -->
+              <div *ngIf="isCancelled(o.status)" class="flex items-center gap-2 mt-4">
+                <div class="o-dot bg-red"></div>
+                <span class="text-red font-bold">Order Cancelled</span>
+              </div>
+
+              <!-- Status Info Text -->
+              <div class="status-info-box mt-4 flex-between" style="margin-left: 10px;">
+                <p class="o-subtext" style="margin-left: 0; font-size: 13px; font-weight: 500; color: var(--text-main);">
+                  {{ getStatusSubtext(o.status) }}
+                  <span *ngIf="isStatus(o.status, 'Delivered')" class="text-gray" style="font-weight: 400;">
+                    on {{ o.deliveredAt || o.updatedAt | date: 'MMM d, y' }}
+                  </span>
+                </p>
+                <div class="flex items-center gap-3">
+                  <!-- Cancel Button: visible only for Pending / Processing -->
+                  <button
+                    *ngIf="canCancelOrder(o.status)"
+                    (click)="cancelOrder(o)"
+                    [disabled]="cancellingOrderId === o._id"
+                    style="
+                      background: none;
+                      border: 1px solid #ef4444;
+                      color: #ef4444;
+                      padding: 4px 12px;
+                      border-radius: 6px;
+                      font-size: 11px;
+                      font-weight: 700;
+                      cursor: pointer;
+                      transition: all 0.2s;
+                      text-transform: uppercase;
+                      letter-spacing: 0.5px;
+                    "
+                    onmouseover="this.style.background='rgba(239,68,68,0.12)'; this.style.boxShadow='0 0 8px rgba(239,68,68,0.4)';"
+                    onmouseout="this.style.background='none'; this.style.boxShadow='none';"
+                  >
+                    <span *ngIf="cancellingOrderId !== o._id">✕ Cancel Order</span>
+                    <span *ngIf="cancellingOrderId === o._id">Cancelling...</span>
+                  </button>
+
+                  <!-- Download Bill -->
+                  <button (click)="downloadInvoice(o)" class="download-btn flex items-center gap-1" style="background: none; border: 1px solid var(--neon-cyan); color: var(--neon-cyan); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.2s;">
+                    <mat-icon style="font-size: 16px; width: 16px; height: 16px;">download</mat-icon>
+                    BILL
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WISHLIST TAB -->
+    <div class="tab-content" *ngIf="activeTab === 'wishlist'">
+      <div class="fk-card" style="padding: 16px 24px; display: flex; align-items: center; gap: 8px">
+        <span class="material-symbols-outlined" style="font-size: 20px; font-weight: 700"
+          >favorite</span
+        >
+        <h3 style="margin: 0; font-weight: 600; font-size: 16px">
+          My Wishlist ({{ wishlist.length }})
+        </h3>
+      </div>
+
+      <div class="loading-spinner" *ngIf="loadingWishlist">
+        <span class="material-symbols-outlined icon-spin">autorenew</span>
+      </div>
+
+      <div class="fk-card empty-state mt-3" *ngIf="!loadingWishlist && wishlist.length === 0">
+        <img
+          src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/mywishlist-empty_9b10a9.png"
+          style="width: 250px; margin: 0 auto; display: block"
+        />
+        <h3 class="mt-4">Empty Wishlist</h3>
+        <p>You have no items in your wishlist. Start adding!</p>
+      </div>
+
+      <div class="fk-wishlist-grid mt-3" *ngIf="!loadingWishlist && wishlist.length > 0">
+        <div class="fk-card fk-wishlist-item" *ngFor="let p of wishlist">
+          <div class="w-img-wrap">
+            <img [src]="p.images[0]" [alt]="p.name" (error)="onImgError($event)" />
+          </div>
+          <div class="w-details">
+            <a [routerLink]="['/products', p._id]" class="w-name">{{ p.name }}</a>
+            <div
+              class="w-rating text-green flex items-center gap-1 mt-1"
+              style="font-size: 12px; font-weight: 600"
+            >
+              <span
+                class="bg-green text-white px-1 rounded flex items-center"
+                style="font-size: 12px"
+                >{{ p.rating }} ★</span
+              >
+              <span class="text-gray">({{ p.numReviews }})</span>
+            </div>
+            <div class="w-price-row mt-2">
+              <span class="w-price">{{ p.price | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+              <span
+                class="text-gray"
+                style="text-decoration: line-through; font-size: 14px; margin-left: 8px"
+                *ngIf="p.originalPrice"
+                >{{ p.originalPrice | currency: 'INR' : 'symbol' : '1.0-0' }}</span
+              >
+            </div>
+          </div>
+          <button
+            class="w-delete-btn material-symbols-outlined"
+            (click)="removeFromWishlist(p._id)"
+          >
+            delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Hidden Invoice Template for PDF Generation -->
+<div id="invoice-template" style="position: absolute; left: -9999px; top: -9999px;">
+  <div class="invoice-container" #invoiceContent style="width: 800px; background: #fff; padding: 40px; color: #1e1e2f; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
+    <!-- Invoice Header -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; border-bottom: 3px solid #6366f1; padding-bottom: 20px;">
+      <div>
+        <h1 style="margin: 0; font-size: 32px; font-weight: 900; color: #6366f1; letter-spacing: -0.5px;">ELECTROSTORE</h1>
+        <p style="margin: 5px 0 0 0; font-size: 14px; color: #64748b; font-weight: 600; text-transform: uppercase;">TAX INVOICE / CASH MEMO</p>
+      </div>
+      <div style="text-align: right;">
+        <h2 style="margin: 0; font-size: 24px; font-weight: 800; color: #1e1e2f;">INVOICE</h2>
+        <p style="margin: 5px 0 0 0; font-size: 14px; color: #64748b;">#{{ currentExportingOrder?._id }}</p>
+      </div>
+    </div>
+
+    <!-- Invoice Body: Addresses -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+      <div>
+        <p style="margin: 0 0 10px 0; font-size: 12px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Billed To:</p>
+        <p style="margin: 0; font-size: 16px; font-weight: 700; color: #1e1e2f;">{{ user?.name }}</p>
+        <p style="margin: 4px 0 0 0; font-size: 14px; color: #475569; line-height: 1.5;">
+          {{ currentExportingOrder?.shippingAddress.address }}<br>
+          {{ currentExportingOrder?.shippingAddress.city }}, {{ currentExportingOrder?.shippingAddress.state }} - {{ currentExportingOrder?.shippingAddress.postalCode }}<br>
+          {{ currentExportingOrder?.shippingAddress.country }}
+        </p>
+        <p style="margin: 10px 0 0 0; font-size: 14px; color: #1e1e2f; font-weight: 600;">Phone: {{ user?.phone }}</p>
+      </div>
+      <div style="text-align: right;">
+        <p style="margin: 0 0 10px 0; font-size: 12px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Order Details:</p>
+        <p style="margin: 0 0 5px 0; font-size: 14px; color: #1e1e2f;"><strong>Date:</strong> {{ currentExportingOrder?.createdAt | date: 'MMMM d, yyyy' }}</p>
+        <p style="margin: 0 0 5px 0; font-size: 14px; color: #1e1e2f;"><strong>Payment:</strong> {{ currentExportingOrder?.paymentMethod }}</p>
+        <p style="margin: 0 0 5px 0; font-size: 14px; color: #1e1e2f;"><strong>Status:</strong> <span [style.color]="currentExportingOrder?.status === 'Delivered' ? '#10b981' : '#f59e0b'" style="font-weight: 700;">{{ currentExportingOrder?.status }}</span></p>
+      </div>
+    </div>
+
+    <!-- Items Table -->
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 40px;">
+      <thead>
+        <tr style="background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+          <th style="padding: 15px; text-align: left; font-size: 12px; font-weight: 800; color: #64748b; text-transform: uppercase;">Item Description</th>
+          <th style="padding: 15px; text-align: center; font-size: 12px; font-weight: 800; color: #64748b; text-transform: uppercase;">Qty</th>
+          <th style="padding: 15px; text-align: right; font-size: 12px; font-weight: 800; color: #64748b; text-transform: uppercase;">Price</th>
+          <th style="padding: 15px; text-align: right; font-size: 12px; font-weight: 800; color: #64748b; text-transform: uppercase;">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of currentExportingOrder?.orderItems" style="border-bottom: 1px solid #f1f5f9;">
+          <td style="padding: 20px 15px;">
+            <p style="margin: 0; font-size: 15px; font-weight: 700; color: #1e1e2f;">{{ item.name }}</p>
+            <p style="margin: 4px 0 0 0; font-size: 12px; color: #94a3b8;">Product ID: {{ item.product }}</p>
+          </td>
+          <td style="padding: 20px 15px; text-align: center; font-size: 15px; font-weight: 600; color: #1e1e2f;">{{ item.qty }}</td>
+          <td style="padding: 20px 15px; text-align: right; font-size: 15px; font-weight: 600; color: #1e1e2f;">{{ item.price | currency: 'INR':'symbol':'1.0-0' }}</td>
+          <td style="padding: 20px 15px; text-align: right; font-size: 16px; font-weight: 800; color: #1e1e2f;">{{ (item.price * item.qty) | currency: 'INR':'symbol':'1.0-0' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div style="display: flex; justify-content: flex-end;">
+      <div style="width: 300px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+          <span style="font-size: 14px; color: #64748b; font-weight: 600;">Subtotal:</span>
+          <span style="font-size: 14px; color: #1e1e2f; font-weight: 700;">{{ currentExportingOrder?.itemsPrice | currency: 'INR':'symbol':'1.0-0' }}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+          <span style="font-size: 14px; color: #64748b; font-weight: 600;">Shipping:</span>
+          <span style="font-size: 14px; color: #10b981; font-weight: 700;">{{ currentExportingOrder?.shippingPrice === 0 ? 'FREE' : (currentExportingOrder?.shippingPrice | currency: 'INR':'symbol':'1.0-0') }}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+          <span style="font-size: 14px; color: #64748b; font-weight: 600;">Tax (GST 18%):</span>
+          <span style="font-size: 14px; color: #1e1e2f; font-weight: 700;">{{ currentExportingOrder?.taxPrice | currency: 'INR':'symbol':'1.0-0' }}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 20px; padding-top: 20px; border-top: 2px solid #6366f1;">
+          <span style="font-size: 18px; color: #1e1e2f; font-weight: 900;">Grand Total:</span>
+          <span style="font-size: 22px; color: #6366f1; font-weight: 900;">{{ currentExportingOrder?.totalPrice | currency: 'INR':'symbol':'1.0-0' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="margin-top: 60px; text-align: center; border-top: 1px solid #e2e8f0; padding-top: 30px;">
+      <p style="margin: 0; font-size: 16px; font-weight: 700; color: #1e1e2f;">Thank you for shopping at ElectroStore!</p>
+      <p style="margin: 5px 0 0 0; font-size: 12px; color: #64748b;">This is a computer-generated invoice. No physical signature is required.</p>
+    </div>
+  </div>
+</div>

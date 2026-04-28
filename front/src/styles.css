@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Neon Dark Theme Variables */
+  --bg-dark: #0a0a0f;
+  --surface-dark: #14141d;
+  --surface-elevated: #1e1e2d;
+  --text-main: #f5f5f7;
+  --text-muted: #8b8b9d;
+  
+  --neon-cyan: #00f0ff;
+  --neon-pink: #ff003c;
+  --neon-purple: #b026ff;
+  --neon-blue: #0071e3;
+  
+  --border-color: rgba(255, 255, 255, 0.08);
+  --glow-cyan: 0 0 10px rgba(0, 240, 255, 0.5);
+  --glow-pink: 0 0 10px rgba(255, 0, 60, 0.5);
+  --glow-purple: 0 0 10px rgba(176, 38, 255, 0.5);
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar — Apple minimal style */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.3); }
+
+/* Success snackbar */
+.success-snack {
+  --mdc-snackbar-container-color: rgba(0, 240, 255, 0.95) !important;
+  --mdc-snackbar-supporting-text-color: #0a0a0f !important;
+}
+
+/* Error snackbar */
+.error-snack {
+  --mdc-snackbar-container-color: rgba(255, 0, 60, 0.95) !important;
+  --mdc-snackbar-supporting-text-color: white !important;
+}
+
+/* Material overrides for dark theme */
+.mat-mdc-menu-panel {
+  background: var(--surface-elevated) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), var(--glow-cyan) !important;
+  border-radius: 12px !important;
+}
+
+.mat-mdc-menu-item {
+  color: var(--text-main) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.mat-mdc-menu-item:hover {
+  background: rgba(0,240,255,0.1) !important;
+  color: var(--neon-cyan) !important;
+}
+
+.mat-mdc-menu-item:hover mat-icon {
+  color: var(--neon-cyan) !important;
+}
+
+.mat-mdc-menu-item mat-icon {
+  color: var(--text-muted) !important;
+}
+
+/* Material badge */
+.mat-badge-content {
+  background-color: var(--neon-pink) !important;
+  color: white !important;
+  font-weight: 700 !important;
+  font-size: 10px !important;
+  box-shadow: var(--glow-pink) !important;
+}
+
+/* Mat select panel */
+.mat-mdc-select-panel {
+  background: var(--surface-elevated) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), var(--glow-cyan) !important;
+  border-radius: 12px !important;
+}
+
+.mat-mdc-option {
+  color: var(--text-main) !important;
+}
+
+.mat-mdc-option:hover {
+  background: rgba(0,240,255,0.1) !important;
+  color: var(--neon-cyan) !important;
+}
+
+/* Snackbar */
+.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+  background: var(--surface-elevated) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5) !important;
+}
+
+.mat-mdc-snack-bar-container .mdc-snackbar__label {
+  color: var(--text-main) !important;
+}
+
+/* Material Tabs Overrides */
+.mat-mdc-tab .mdc-tab__text-label {
+  color: var(--text-muted) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+}
+
+.mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+  color: var(--neon-cyan) !important;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+.mat-mdc-tab-header {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.mat-mdc-tab .mdc-tab-indicator__content--underline {
+  border-color: var(--neon-cyan) !important;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+/* Material Input Overrides */
+.mat-mdc-form-field-label {
+  color: var(--text-muted) !important;
+}
+
+.mat-mdc-form-field-focus-overlay {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Link reset */
+a { text-decoration: none; color: inherit; }

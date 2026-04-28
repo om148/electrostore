@@ -1,0 +1,58 @@
+[
+  {
+    "_id": "69b39a5710dcd1ff95d2725b",
+    "name": "phone",
+    "slug": "phone",
+    "description": "h",
+    "icon": "📦",
+    "color": "#0071e3",
+    "isActive": true,
+    "parentCategory": null,
+    "createdAt": "2026-03-13T05:02:15.451Z",
+    "updatedAt": "2026-03-16T13:38:47.629Z",
+    "__v": 0,
+    "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=80"
+  },
+  {
+    "_id": "69b55fdcc35ca812f63b70a1",
+    "name": "T.V.",
+    "slug": "t-v",
+    "description": "t",
+    "icon": "📦",
+    "color": "#0071e3",
+    "isActive": true,
+    "parentCategory": null,
+    "createdAt": "2026-03-14T13:17:16.712Z",
+    "updatedAt": "2026-03-16T13:40:48.382Z",
+    "__v": 0,
+    "image": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500&q=80"
+  },
+  {
+    "_id": "69b56009c35ca812f63b70a6",
+    "name": "Head Phone",
+    "slug": "head-phone",
+    "description": "h",
+    "icon": "📦",
+    "color": "#0071e3",
+    "isActive": true,
+    "parentCategory": null,
+    "createdAt": "2026-03-14T13:18:01.329Z",
+    "updatedAt": "2026-03-16T13:26:26.837Z",
+    "__v": 0,
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80"
+  },
+  {
+    "_id": "69b5601fc35ca812f63b70ab",
+    "name": "Laptop",
+    "slug": "laptop",
+    "description": "l",
+    "icon": "📦",
+    "color": "#0071e3",
+    "isActive": true,
+    "parentCategory": null,
+    "createdAt": "2026-03-14T13:18:23.744Z",
+    "updatedAt": "2026-03-14T13:18:23.744Z",
+    "__v": 0,
+    "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80"
+  }
+]
